@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: aula-auth-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aula_auth_db
+      POSTGRES_USER: aulauser
+      POSTGRES_PASSWORD: aulapass
+    ports:
+      - "5547:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./backend/src/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aulauser -d aula_auth_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: aula-auth-api
+    restart: unless-stopped
+    ports:
+      - "3337:3337"
+    environment:
+      NODE_ENV: development
+      PORT: 3337
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: aula_auth_db
+      DB_USER: aulauser
+      DB_PASSWORD: aulapass
+      JWT_SECRET: segredo_didatico_mude_em_producao
+      JWT_EXPIRES_IN: 1d
+      FRONTEND_URL: http://localhost:5179
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    command: npm run dev
+
+  frontend:
+    build: ./frontend
+    container_name: aula-auth-frontend
+    restart: unless-stopped
+    ports:
+      - "5179:5173"
+    environment:
+      VITE_API_URL: http://localhost:3337
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - api
+    command: npm run dev -- --host 0.0.0.0
+
+volumes:
+  db_data:

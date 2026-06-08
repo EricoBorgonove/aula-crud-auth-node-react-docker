@@ -1,0 +1,276 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #edf2f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(64, 102, 255, 0.16), transparent 32rem),
+    linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+a {
+  color: #3157d5;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 42px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: -0.03em;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.navbar button,
+.secondary-button,
+.actions-cell button {
+  background: #e2e8f0;
+  color: #1e293b;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 800;
+}
+
+.page {
+  width: min(1100px, calc(100% - 32px));
+  margin: 32px auto;
+}
+
+.center-page {
+  min-height: calc(100vh - 92px);
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 28px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.1);
+  padding: 30px;
+}
+
+.auth-card {
+  width: min(460px, 100%);
+}
+
+.hero {
+  padding: 44px;
+}
+
+.eyebrow {
+  color: #3157d5;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.06em;
+}
+
+.muted {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.small {
+  font-size: 0.92rem;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.user-form {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  font-weight: 800;
+  color: #334155;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+  background: #f8fafc;
+}
+
+input:focus {
+  border-color: #3157d5;
+  box-shadow: 0 0 0 4px rgba(49, 87, 213, 0.12);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #3157d5, #6d5dfc);
+  color: white;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-weight: 900;
+  box-shadow: 0 16px 40px rgba(49, 87, 213, 0.24);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.alert {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 800;
+}
+
+.alert.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.error-text {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.info-box {
+  display: grid;
+  gap: 8px;
+  border-radius: 22px;
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.info-box strong {
+  color: #0f172a;
+}
+
+.info-box span {
+  color: #334155;
+}
+
+.success-box {
+  background: #ecfdf5;
+  border-color: #bbf7d0;
+}
+
+.table-wrapper {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  color: #475569;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.danger-button {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    padding: 16px;
+    align-items: flex-start;
+    gap: 14px;
+    flex-direction: column;
+  }
+
+  .user-form,
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .card {
+    padding: 22px;
+  }
+}
