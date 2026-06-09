@@ -8,21 +8,7 @@ O projeto foi pensado para uso em aula, permitindo que os alunos acompanhem o ca
 
 ---
 
-## Nome sugerido para o repositório
 
-```text
-aula-crud-auth-node-react-docker
-```
-
----
-
-## Descrição curta para o GitHub
-
-```text
-Projeto didático de CRUD de usuários com login, autenticação JWT, React, Node.js, PostgreSQL e Docker.
-```
-
----
 
 ## Tecnologias utilizadas
 
